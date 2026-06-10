@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArtifactsIA - Aplicaciones IA para simplificar tu vida</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body { font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif; background: #0a0a0a; color: #fff; line-height: 1.6; }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+
+    /* ── Top Nav Pill ── */
+    .top-nav {
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 100;
+      height: 52px; background: rgba(14, 13, 12, 0.96);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border-radius: 50px; border: 1px solid rgba(255,255,255,0.09);
+      display: flex; align-items: center; padding: 0 6px 0 18px; gap: 4px;
+      width: fit-content;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.55);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 9px; cursor: pointer; user-select: none; margin-right: 14px; }
+    .nav-logo-mark { width: 28px; height: 28px; border-radius: 7px; background: linear-gradient(135deg, #ff6b35, #f7931e); display: flex; align-items: center; justify-content: center; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 13px; color: white; }
+    .nav-logo-text { font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 13.5px; color: white; }
+    .nav-links { display: flex; align-items: center; gap: 2px; }
+    .nav-link { padding: 6px 13px; border-radius: 8px; border: none; background: transparent; color: rgba(255,255,255,0.5); font-size: 13.5px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: color .15s, background .15s; white-space: nowrap; }
+    .nav-link:hover { color: rgba(255,255,255,0.88); background: rgba(255,255,255,0.06); }
+    .nav-link.active { color: white; background: rgba(255,255,255,0.1); font-weight: 700; }
+    .nav-cta { background: linear-gradient(135deg, #ff6b35, #f7931e); border: none; color: white; border-radius: 20px; padding: 7px 18px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: 'DM Sans', sans-serif; white-space: nowrap; }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* ── Hero ── */
+    .hero { min-height: 100vh; padding-top: 100px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 100px 20px 60px; }
+    .hero-title { font-size: clamp(32px, 5vw, 56px); font-weight: 800; letter-spacing: -0.02em; color: white; margin-bottom: 20px; line-height: 1.2; }
+    .hero-subtitle { font-size: 18px; color: rgba(255,255,255,0.55); max-width: 700px; margin: 0 auto 40px; line-height: 1.7; }
+    .hero-cta { background: linear-gradient(135deg, #ff6b35, #f7931e); border: none; color: white; border-radius: 14px; padding: 15px 40px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+    .hero-cta:hover { opacity: 0.85; }
+
+    /* ── Section ── */
+    .section { padding: 80px 20px; }
+    .section-title { font-size: 42px; font-weight: 800; margin-bottom: 60px; text-align: center; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+
+    /* ── Apps Grid ── */
+    .apps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 30px; }
+    .app-card { background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; padding: 40px 32px; transition: border-color .3s, transform .3s; }
+    .app-card:hover { border-color: rgba(255,107,53,0.3); transform: translateY(-4px); }
+    .app-icon { width: 60px; height: 60px; border-radius: 16px; background: linear-gradient(135deg, #ff6b35, #f7931e); display: flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: 20px; color: white; font-weight: 700; }
+    .app-name { font-size: 24px; font-weight: 700; margin-bottom: 12px; color: white; }
+    .app-desc { font-size: 15px; color: rgba(255,255,255,0.55); line-height: 1.8; margin-bottom: 24px; }
+    .app-status { display: inline-block; background: rgba(255,107,53,0.12); border: 1px solid rgba(255,107,53,0.25); border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 600; color: #ff8c5a; }
+
+    /* ── Pricing ── */
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .pricing-card { background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; padding: 32px; text-align: center; }
+    .pricing-card.featured { border-color: rgba(255,107,53,0.3); }
+    .plan-name { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: white; }
+    .plan-price { font-size: 44px; font-weight: 800; color: #ff6b35; margin: 16px 0; }
+    .plan-price-sub { font-size: 13px; color: rgba(255,255,255,0.4); }
+    .plan-desc { font-size: 14px; color: rgba(255,255,255,0.55); margin: 20px 0; line-height: 1.7; }
+    .plan-features { text-align: left; margin: 24px 0; font-size: 14px; color: rgba(255,255,255,0.65); }
+    .plan-features li { margin: 10px 0; padding-left: 24px; position: relative; }
+    .plan-features li:before { content: "✓"; position: absolute; left: 0; color: #ff6b35; font-weight: 700; }
+    .plan-cta { width: 100%; background: linear-gradient(135deg, #ff6b35, #f7931e); border: none; color: white; border-radius: 12px; padding: 12px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: 'DM Sans', sans-serif; margin-top: 24px; }
+    .plan-cta:hover { opacity: 0.85; }
+    .plan-cta-secondary { width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: white; border-radius: 12px; padding: 12px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: 'DM Sans', sans-serif; margin-top: 24px; }
+    .plan-cta-secondary:hover { background: rgba(255,255,255,0.12); }
+
+    /* ── About ── */
+    .about-content { max-width: 700px; margin: 0 auto; }
+    .about-text { font-size: 16px; color: rgba(255,255,255,0.7); line-height: 2; margin-bottom: 32px; }
+    .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-top: 40px; }
+    .about-stat { background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; text-align: center; }
+    .stat-number { font-size: 32px; font-weight: 800; color: #ff6b35; margin-bottom: 8px; }
+    .stat-label { font-size: 14px; color: rgba(255,255,255,0.55); }
+
+    /* ── Contact ── */
+    .contact-content { max-width: 600px; margin: 0 auto; text-align: center; }
+    .contact-text { font-size: 16px; color: rgba(255,255,255,0.7); margin-bottom: 32px; line-height: 1.8; }
+    .contact-cta { background: linear-gradient(135deg, #ff6b35, #f7931e); border: none; color: white; border-radius: 14px; padding: 15px 40px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+    .contact-cta:hover { opacity: 0.85; }
+
+    /* ── Footer ── */
+    .footer { border-top: 1px solid rgba(255,255,255,0.07); padding: 40px 20px; text-align: center; color: rgba(255,255,255,0.35); font-size: 13px; }
+
+    /* ── Utils ── */
+    .gradient-text { background: linear-gradient(135deg, #ff6b35, #f7931e); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  </style>
+</head>
+<body>
+  <!-- Nav -->
+  <nav class="top-nav">
+    <div class="nav-logo" onclick="scrollToSection('hero')">
+      <div class="nav-logo-mark">A</div>
+      <span class="nav-logo-text">ArtifactsIA</span>
+    </div>
+    <div class="nav-links">
+      <button class="nav-link active" onclick="scrollToSection('apps')">Apps</button>
+      <button class="nav-link" onclick="scrollToSection('pricing')">Pricing</button>
+      <button class="nav-link" onclick="scrollToSection('about')">About</button>
+      <button class="nav-link" onclick="scrollToSection('contact')">Contact</button>
+    </div>
+    <button class="nav-cta" onclick="scrollToSection('pricing')">Empezar</button>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero" class="hero">
+    <h1 class="hero-title">Aplicaciones <span class="gradient-text">IA</span> que simplifican tu vida</h1>
+    <p class="hero-subtitle">Creamos herramientas inteligentes para que disfrutes más de tu día a día. Desde cocinar hasta gestionar tu dinero, nosotros nos encargamos.</p>
+    <button class="hero-cta" onclick="scrollToSection('apps')">Descubre nuestras apps</button>
+  </section>
+
+  <!-- Apps -->
+  <section id="apps" class="section">
+    <div class="section-inner">
+      <h2 class="section-title">Nuestras Aplicaciones</h2>
+      <div class="apps-grid">
+        <!-- Chef IA -->
+        <div class="app-card">
+          <div class="app-icon">🍳</div>
+          <h3 class="app-name">Chef IA</h3>
+          <p class="app-desc">Tu asistente personal de cocina. Recibe recetas personalizadas basadas en los ingredientes que tienes en casa, analiza tickets de compra y gestiona tu presupuesto gastronómico.</p>
+          <span class="app-status">5 días gratis</span>
+        </div>
+
+        <!-- Money Manager -->
+        <div class="app-card">
+          <div class="app-icon">💰</div>
+          <h3 class="app-name">Money Manager</h3>
+          <p class="app-desc">Controla tu dinero como nunca. Organiza gastos, gestiona suscripciones, recibe análisis mensuales detallados y obtén consejos personalizados para optimizar tu presupuesto.</p>
+          <span class="app-status">Próximamente</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="section">
+    <div class="section-inner">
+      <h2 class="section-title">Planes de Chef IA</h2>
+      <p style="text-align: center; font-size: 16px; color: rgba(255,255,255,0.55); margin-bottom: 60px; max-width: 600px; margin-left: auto; margin-right: auto;">Prueba gratis durante 5 días. Sin tarjeta de crédito necesaria. Luego elige el plan que mejor se adapte a ti.</p>
+      <div class="pricing-grid">
+        <!-- Mensual -->
+        <div class="pricing-card">
+          <h3 class="plan-name">Mensual</h3>
+          <div class="plan-price">9,99€</div>
+          <div class="plan-price-sub">por mes</div>
+          <p class="plan-desc">Perfecto para probar</p>
+          <ul class="plan-features">
+            <li>Análisis de ingredientes ilimitado</li>
+            <li>Recetas personalizadas</li>
+            <li>Análisis de tickets</li>
+            <li>Sugerencias de gastos</li>
+            <li>Acceso a todas las features</li>
+          </ul>
+          <button class="plan-cta">Comenzar ahora</button>
+        </div>
+
+        <!-- Anual (Featured) -->
+        <div class="pricing-card featured">
+          <h3 class="plan-name">Anual</h3>
+          <div class="plan-price">79,99€</div>
+          <div class="plan-price-sub">al año • Ahorra 33%</div>
+          <p class="plan-desc">La mejor opción</p>
+          <ul class="plan-features">
+            <li>Análisis de ingredientes ilimitado</li>
+            <li>Recetas personalizadas</li>
+            <li>Análisis de tickets</li>
+            <li>Sugerencias de gastos</li>
+            <li>Acceso a todas las features</li>
+            <li>Soporte prioritario</li>
+          </ul>
+          <button class="plan-cta">Comenzar ahora</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <div class="section-inner">
+      <h2 class="section-title">Sobre ArtifactsIA</h2>
+      <div class="about-content">
+        <p class="about-text">Somos una pequeña empresa obsesionada con crear aplicaciones que realmente mejoren tu vida. Cada feature, cada línea de código, está pensada para ahorrarte tiempo y complicaciones.</p>
+
+        <div style="background: rgba(255,107,53,0.08); border: 1px solid rgba(255,107,53,0.15); border-radius: 16px; padding: 32px; margin: 40px 0; text-align: center;">
+          <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 8px; color: white;">Nuestra Misión</h3>
+          <p style="font-size: 16px; color: rgba(255,255,255,0.7); line-height: 1.8;">Entrar en los móviles de todo el mundo para simplificar las vidas de todos.</p>
+        </div>
+
+        <div style="background: rgba(255,107,53,0.08); border: 1px solid rgba(255,107,53,0.15); border-radius: 16px; padding: 32px; margin: 40px 0; text-align: center;">
+          <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 8px; color: white;">Nuestra Visión</h3>
+          <p style="font-size: 16px; color: rgba(255,255,255,0.7); line-height: 1.8;">Tener varias aplicaciones que simplifiquen el día a día de las personas en diferentes áreas de sus vidas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section">
+    <div class="section-inner">
+      <h2 class="section-title">¿Preguntas?</h2>
+      <div class="contact-content">
+        <p class="contact-text">¿Tienes dudas sobre nuestras aplicaciones? Nos encantaría escucharte. Contáctanos y te responderemos lo antes posible.</p>
+        <button class="contact-cta" onclick="alert('Próximamente: formulario de contacto')">Enviar mensaje</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 ArtifactsIA. Creadas con IA para simplificar tu vida.</p>
+  </footer>
+
+  <script>
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      updateActiveNav(id);
+    }
+
+    function updateActiveNav(id) {
+      document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+      const activeLink = Array.from(document.querySelectorAll('.nav-link')).find(link =>
+        link.textContent.toLowerCase().includes(id.split('-')[0].toLowerCase()) || id === 'hero'
+      );
+      if (activeLink) activeLink.classList.add('active');
+    }
+
+    // Update nav on scroll
+    window.addEventListener('scroll', () => {
+      const sections = ['apps', 'pricing', 'about', 'contact'];
+      for (const section of sections) {
+        const el = document.getElementById(section);
+        if (el && el.getBoundingClientRect().top < window.innerHeight / 2) {
+          updateActiveNav(section);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
